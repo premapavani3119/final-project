@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customization Questions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .back-btn, button[type="submit"] {
+            padding: 10px 20px;
+            font-size: 16px;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .back-btn {
+            background-color: #ccc;
+            color: #000;
+        }
+        button[type="submit"] {
+            background-color: #007bff;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h3>Customize your Summary</h3>
+        <form action="/summarize" method="POST">
+            <input type="hidden" name="input_type" value="{{ input_type }}">
+            <input type="hidden" name="content" value="{{ content }}">
+            
+            <label>Select summary length:</label>
+            <select name="summary_length">
+                <option value="short">Short</option>
+                <option value="medium" selected>Medium</option>
+                <option value="long">Long</option>
+                <option value="very long">Very Long</option>
+            </select>
+            <br><br>
+            
+            <label>Do you want to translate the summary?</label>
+            <select name="translate" id="translate">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+            </select>
+            <br><br>
+            
+            <label>If yes, enter target language:</label>
+            <input type="text" name="target_language" id="target_language" disabled>
+            <br><br>
+
+            
+            <label>Do you want to download the summary?</label>
+            <select name="download_option">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+            </select>
+            <br><br>
+
+            <div class="btn-group">
+                <a href="javascript:history.back()" class="back-btn">← Go Back</a>
+                <button type="submit">Generate Summary</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('translate').addEventListener('change', function () {
+            let languageInput = document.getElementById('target_language');
+            languageInput.disabled = this.value !== 'yes';
+        });
+    </script>
+</body>
+</html>

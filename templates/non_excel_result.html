@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Summarization Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+
+        <h3 class="page-title">Summarization Result</h3>
+
+        <!-- Summary -->
+        <div class="summary-box">
+            <h2 class="section-title">Summary</h2>
+            <p class="summary-text">{{ summary }}</p>
+        </div>
+
+        <!-- Fact-Checking -->
+        {% if fact_report %}
+        <div class="summary-box">
+            <h2 class="section-title">Fact-Checking Results</h2>
+            {% for source in fact_report %}
+                <h3 class="source-title">Source {{ source.source_index }}</h3>
+                {% for fact in source.facts %}
+                    <div class="fact-block">
+                        <p><strong>Claim:</strong> {{ fact.claim }}</p>
+                        <p class="verdict {{ fact.label|lower }}">
+                            Verdict: <strong>{{ fact.label.upper() }}</strong> (Confidence: {{ "%.2f"|format(fact.score) }})
+                        </p>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Downloads -->
+        {% if download_links %}
+        <div class="summary-box">
+            <h2 class="section-title">Download Options</h2>
+            {% for link in download_links %}
+                {% if "combined" in link %}
+                    <a href="{{ link }}" class="download-btn">⬇ Download All Summaries</a><br>
+                {% else %}
+                    <a href="{{ link }}" class="download-btn">⬇ Download Summary {{ loop.index }}</a><br>
+                {% endif %}
+            {% endfor %}
+        </div>
+        {% elif download_link %}
+        <div class="summary-box">
+            <h2 class="section-title">Download Summary</h2>
+            <a href="{{ download_link }}" class="download-btn">⬇ Download</a>
+        </div>
+        {% endif %}
+
+        <!-- Go Back -->
+        <div class="back-container">
+            <a href="javascript:history.back()" class="back-btn">← Go Back</a>
+        </div>
+
+    </div>
+</body>
+</html>

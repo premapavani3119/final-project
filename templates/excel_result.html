@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Analysis Results</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.5.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1 class="mt-5">Complaint Analysis Results</h1>
+        
+        <p>{{ message }}</p>
+
+        <h3>Complaints per Department</h3>
+        <ul>
+            {% for dept, count in dept_counts.items() %}
+                <li>{{ dept }}: {{ count }} complaints
+                    <a href="{{ url_for('static_file', filename=dept + '_complaints.csv') }}" class="btn btn-link">Download</a>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <h3>Visualizations</h3>
+        <div>
+            <h5>Complaints per Department</h5>
+            <img src="{{ url_for('static_file', filename='complaints_per_department.png') }}" alt="Complaints per Department" class="img-fluid">
+        </div>
+        <div>
+            <h5>Complaints Over Time</h5>
+            <img src="{{ url_for('static_file', filename='complaints_over_time.png') }}" alt="Complaints Over Time" class="img-fluid">
+        </div>
+
+        <h3>Churn Prediction with Reasons</h3>
+        <ul>
+            {% for reason in churn_reasons %}
+                <li>{{ reason }}</li>
+            {% endfor %}
+        </ul>
+
+        <div style="margin-top: 20px;">
+            <a href="/" class="back-btn">← Go Back</a>
+        </div>
+    </div>
+</body>
+</html>

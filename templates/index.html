@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Summarization</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script>
+        function toggleInputFields() {
+            const fileType = document.getElementById('file_type').value;
+            document.getElementById('textInput').style.display = fileType === 'text' ? 'block' : 'none';
+            document.getElementById('fileUpload').style.display = fileType === 'document' || fileType === 'excel' ? 'block' : 'none';
+            document.getElementById('urlInput').style.display = fileType === 'url' ? 'block' : 'none';
+        }
+
+        function addFileInput() {
+            const fileContainer = document.getElementById('fileUpload');
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.name = 'file_input';
+            input.accept = ".xls,.xlsx,.csv,.txt,.pdf,.docx";
+            fileContainer.appendChild(input);
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            document.getElementById("file_type").addEventListener("change", toggleInputFields);
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h3>Smart Summarization Tool</h3>
+        <form action="/process" method="POST" enctype="multipart/form-data">
+            <label for="file_type">choose option:</label>
+            <select id="file_type" name="file_type" onchange="toggleInputFields()">
+                <option value="text"><select="" id="Enter Text"></select></option><option value=""></option></option>
+                <option value="document">Text/PDF/Word</option>
+                <option value="excel">Excel File</option>
+                <option value="url">URL</option>
+            </select>
+
+            <div id="textInput" style="display:none;">
+                <textarea name="text_area" placeholder="Enter text here..."></textarea>
+            </div>
+
+            <div id="fileUpload" style="display:none;">
+                <input type="file" name="file_input" accept=".xls,.xlsx,.csv,.txt,.pdf,.docx">
+                
+            </div>
+
+            <div id="urlInput" style="display:none;">
+                <input type="text" name="url_text" placeholder="Enter URL">
+            </div>
+
+            <button type="submit">Proceed</button>
+        </form>
+
+        <div style="margin-top: 20px;">
+            <a href="javascript:location.reload()" class="back-btn">← Go Back</a>
+        </div>
+    </div>
+</body>
+</html>
